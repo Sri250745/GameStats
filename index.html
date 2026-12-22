@@ -12,10 +12,75 @@
         <aside class="sidebar">
             <h2 class="logo">GameStats.</h2>
             <nav>
-                <a href="#" class="active">DashBoard</a>
-                <a href="#"></a>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Games</a>
+                <a href="#">Match History</a>
+                <a href="#">Statistics</a>
+                <a href="#">Settings</a>
             </nav>
+
+            <div class="sidebar-bottom">
+                <p>PERSONAL GAMING TRACKER</p>
+                <p>Version 1.0</p>
+            </div>
         </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR GAMING OVERVIEW</p>
+                    <h1>DASHBOARD</h1>
+                </div>
+
+                <div class="profile">
+                    <span>PLAYER</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">WELCOME BACK</p>
+                    <h2>Your progress in one place</h2>
+                    <p>Track your performance and improve every session</p>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Wins</p>
+                    <h2 id="total-wins">0</h2>
+                    <span>Recorded victories</span>
+                </div>
+                <div class="stat-card">
+                    <p>Total Losses</p>
+                    <h2 id="total-losses">0</h2>
+                    <span>Recorded defeats</span>
+                </div>
+                <div class="stat-card">
+                    <p>Win Rate</p>
+                    <h2 id="win-rate">0%</h2>
+                    <span>Overall performance</span>
+                </div>
+                <div class="stat-card">
+                    <p>Total Matches</p>
+                    <h2 id="total-matches">0</h2>
+                    <span>Games recorded</span>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <h3>Performance Overview</h3>
+                    <p>Your recent gaming performance will appear here.</p>
+                    <div id="performance-chart"></div>
+                </div>
+                <div class="panel">
+                    <h3>Recent Activity</h3>
+                    <p>Your latest matches will appear here.</p>
+                    <div id="recent-matches"></div>
+                </div>
+            </section>
+        </main>
     </div>
     <script src="script.js"></script>
 </body>
