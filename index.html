@@ -1,87 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
     <title>GameStats</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="app">
+    <div class="app-shell">
         <aside class="sidebar">
-            <h2 class="logo">GameStats.</h2>
-            <nav>
-                <a href="#" class="active">Dashboard</a>
-                <a href="#">My Games</a>
-                <a href="#">Match History</a>
-                <a href="#">Statistics</a>
-                <a href="#">Settings</a>
+            <a class="brand" href="#dashboard" data-go="dashboard">
+                <span class="brand-mark">GS</span>
+                <span>GameStats<span class="brand-period">.</span></span>
+            </a>
+
+            <nav class="side-nav" aria-label="Main navigation">
+                <button class="nav-link active" type="button" data-page="dashboard">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </button>
+                <button class="nav-link" type="button" data-page="history">
+                    <span class="nav-icon">◷</span>
+                    Match History
+                </button>
+                <button class="nav-link" type="button" data-page="statistics">
+                    <span class="nav-icon">▥</span>
+                    Statistics
+                </button>
+                <button class="nav-link" type="button" data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    Settings
+                </button>
             </nav>
-
-            <div class="sidebar-bottom">
-                <p>PERSONAL GAMING TRACKER</p>
-                <p>Version 1.0</p>
-            </div>
         </aside>
+
         <main class="main-content">
-            <header class="topbar">
-                <div>
-                    <p class="eyebrow">YOUR GAMING OVERVIEW</p>
-                    <h1>DASHBOARD</h1>
-                </div>
-
-                <div class="profile">
-                    <span>PLAYER</span>
-                    <div class="avatar"></div>
-                </div>
+            <header class="page-header">
+                <h1 id="page-title">Dashboard</h1>
+                <time id="today-label"></time>
             </header>
-            <section class="welcome">
-                <div>
-                    <p class="eyebrow">WELCOME BACK</p>
-                    <h2>Your progress in one place</h2>
-                    <p>Track your performance and improve every session</p>
-                </div>
+
+            <section class="page active" id="page-dashboard">
+                <section class="panel match-panel">
+                    <div class="panel-heading">
+                        <h2>Record a Match</h2>
+                    </div>
+
+                    <form id="match-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="match-mode">Game mode</label>
+                                <select id="match-mode" class="form-control" required>
+                                    <option value="1v1">1v1 Duel</option>
+                                    <option value="2v2" selected>2v2 Doubles</option>
+                                    <option value="3v3">3v3 Standard</option>
+                                    <option value="4v4">4v4 Chaos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="match-result">Result</label>
+                                <select id="match-result" class="form-control" required>
+                                    <option value="win">Victory</option>
+                                    <option value="loss">Defeat</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="match-queue">Queue</label>
+                                <select id="match-queue" class="form-control" required>
+                                    <option value="Ranked">Ranked</option>
+                                    <option value="Casual">Casual</option>
+                                </select>
+                            </div>
+
+                            <label class="check-control" for="match-overtime">
+                                <input id="match-overtime" type="checkbox">
+                                <span>Overtime?</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group stats-inputs">
+                            <label class="group-label">Player stats</label>
+                            <div class="number-grid">
+                                <div class="form-group">
+                                    <label for="match-goals">Goals</label>
+                                    <input class="form-control" id="match-goals" type="number" min="0" max="99" step="1" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="match-assists">Assists</label>
+                                    <input class="form-control" id="match-assists" type="number" min="0" max="99" step="1" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="match-saves">Saves</label>
+                                    <input class="form-control" id="match-saves" type="number" min="0" max="99" step="1" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="match-shots">Shots</label>
+                                    <input class="form-control" id="match-shots" type="number" min="0" max="99" step="1" value="0" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-button" type="submit">Record Match</button>
+                            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="summary-line" aria-label="Overall match record">
+                    <p id="summary-line">0W · 0L · 0% · 0W streak</p>
+                </section>
+
+                <section class="panel recent-panel">
+                    <div class="panel-heading panel-heading-row">
+                        <h2>Recent Matches</h2>
+                        <button class="text-button" type="button" data-go="history">View history</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Mode</th>
+                                    <th>Queue</th>
+                                    <th>Overtime</th>
+                                    <th>Result</th>
+                                    <th>Goals</th>
+                                    <th>Assists</th>
+                                    <th>Saves</th>
+                                    <th>Shots</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-body"></tbody>
+                        </table>
+                    </div>
+                </section>
             </section>
 
-            <section class="stats-grid">
+            <section class="page" id="page-history">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Match History</h2>
+                    </div>
 
-                <div class="stat-card">
-                    <p>Total Wins</p>
-                    <h2 id="total-wins">0</h2>
-                    <span>Recorded victories</span>
-                </div>
-                <div class="stat-card">
-                    <p>Total Losses</p>
-                    <h2 id="total-losses">0</h2>
-                    <span>Recorded defeats</span>
-                </div>
-                <div class="stat-card">
-                    <p>Win Rate</p>
-                    <h2 id="win-rate">0%</h2>
-                    <span>Overall performance</span>
-                </div>
-                <div class="stat-card">
-                    <p>Total Matches</p>
-                    <h2 id="total-matches">0</h2>
-                    <span>Games recorded</span>
-                </div>
+                    <div class="history-filters">
+                        <input class="form-control search-control" type="search" id="history-search" placeholder="Search date or game mode" aria-label="Search match history">
+                        <select class="form-control" id="history-mode" aria-label="Filter by game mode">
+                            <option value="all">All modes</option>
+                            <option value="1v1">1v1 Duel</option>
+                            <option value="2v2">2v2 Doubles</option>
+                            <option value="3v3">3v3 Standard</option>
+                            <option value="4v4">4v4 Chaos</option>
+                        </select>
+                        <select class="form-control" id="history-queue" aria-label="Filter by queue">
+                            <option value="all">All queues</option>
+                            <option value="Ranked">Ranked</option>
+                            <option value="Casual">Casual</option>
+                            <option value="unknown">Not recorded</option>
+                        </select>
+                        <select class="form-control" id="history-result" aria-label="Filter by result">
+                            <option value="all">All results</option>
+                            <option value="win">Victories</option>
+                            <option value="loss">Defeats</option>
+                        </select>
+                        <select class="form-control" id="history-overtime" aria-label="Filter by overtime">
+                            <option value="all">All overtime</option>
+                            <option value="yes">Overtime</option>
+                            <option value="no">No overtime</option>
+                            <option value="unknown">Not recorded</option>
+                        </select>
+                    </div>
+
+                    <p class="table-count" id="history-count">0 matches</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Mode</th>
+                                    <th>Queue</th>
+                                    <th>Overtime</th>
+                                    <th>Result</th>
+                                    <th>Goals</th>
+                                    <th>Assists</th>
+                                    <th>Saves</th>
+                                    <th>Shots</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </section>
             </section>
 
-            <section class="content-grid">
-                <div class="panel">
-                    <h3>Performance Overview</h3>
-                    <p>Your recent gaming performance will appear here.</p>
-                    <div id="performance-chart"></div>
-                </div>
-                <div class="panel">
-                    <h3>Recent Activity</h3>
-                    <p>Your latest matches will appear here.</p>
-                    <div id="recent-matches"></div>
-                </div>
+            <section class="page" id="page-statistics">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h2>Statistics</h2>
+                    </div>
+                    <p class="summary-copy" id="statistics-summary">0 matches recorded.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mode</th>
+                                    <th>Matches</th>
+                                    <th>Wins</th>
+                                    <th>Losses</th>
+                                    <th>Win rate</th>
+                                    <th>Avg. goals</th>
+                                    <th>Avg. assists</th>
+                                    <th>Avg. saves</th>
+                                    <th>Avg. shots</th>
+                                </tr>
+                            </thead>
+                            <tbody id="statistics-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <section class="page" id="page-settings">
+                <section class="panel settings-panel">
+                    <div class="panel-heading">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <h3>Export match history</h3>
+                            <p>Download your recorded matches as a CSV file.</p>
+                        </div>
+                        <button class="primary-button" type="button" id="export-button">Export CSV</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <h3>Clear match data</h3>
+                            <p>Remove all saved matches from this browser.</p>
+                        </div>
+                        <button class="danger-button" type="button" id="clear-data-button">Delete matches</button>
+                    </div>
+                    <p class="storage-note">Matches are stored locally in this browser. They are not synced to a Rocket League account or cloud service.</p>
+                </section>
             </section>
         </main>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
