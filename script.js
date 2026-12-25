@@ -1,6 +1,5 @@
 
 const STORAGE_KEY = "gamestats_matches_v1";
-const SETTINGS_KEY = "gamestats_settings_v1";
 
 const modeNames = {
     "1v1": "1v1 Duel",
@@ -112,7 +111,7 @@ function getWinRate(list = matches) {
 
 function getStreak() {
     const ordered = [...matches].sort((a, b) => new Date(b.date) - new Date(a.date));
-    if (ordered.length === 0) return "0W";
+    if (ordered.length === 0) return "No";
 
     const latestResult = ordered[0].result;
     let count = 0;

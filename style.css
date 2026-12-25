@@ -1,15 +1,15 @@
 
 :root {
-    --page: #0d1016;
-    --sidebar: #11151d;
-    --panel: #151a23;
-    --field: #0d1118;
-    --line: #29313d;
+    --sidebar: #0a1020;
+    --panel: rgba(13, 22, 48, .88);
+    --field: #080d1b;
+    --line: #1f2d52;
     --text: #edf0f4;
     --muted: #929baa;
-    --accent: #ef563d;
-    --green: #50c995;
-    --red: #f06a70;
+    --accent: #ff8a1f;
+    --blue: #2f8bff;
+    --green: #3ddc97;
+    --red: #ff5a6a;
 }
 
 * {
@@ -20,7 +20,11 @@
 
 body {
     min-height: 100vh;
-    background: var(--page);
+    background:
+        radial-gradient(circle, transparent 180px, #ffffff22 182px 185px, transparent 187px),
+        linear-gradient(90deg, transparent calc(50% - 1px), #ffffff18 50%, transparent calc(50% + 1px)),
+        linear-gradient(90deg, #0b3a86, #070b14 45% 55%, #8a3d06);
+    background-attachment: fixed;
     color: var(--text);
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.45;
@@ -36,6 +40,7 @@ button {
     cursor: pointer;
 }
 
+/* Layout and sidebar */
 .app-shell {
     display: grid;
     grid-template-columns: 225px minmax(0, 1fr);
@@ -57,9 +62,11 @@ button {
     gap: 11px;
     margin: 0 5px 38px;
     color: var(--text);
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
     font-size: 19px;
     font-weight: 750;
-    letter-spacing: -.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     text-decoration: none;
 }
 
@@ -68,11 +75,12 @@ button {
     width: 35px;
     height: 35px;
     place-items: center;
-    border-radius: 7px;
-    background: var(--accent);
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
     color: #fff;
     font-size: 13px;
     font-weight: 800;
+    transform: skewX(-8deg);
 }
 
 .brand-period {
@@ -97,7 +105,11 @@ button {
     background: transparent;
     color: #a5adba;
     text-align: left;
-    font-size: 13px;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .nav-link:hover {
@@ -106,8 +118,9 @@ button {
 }
 
 .nav-link.active {
-    border-color: #343d4a;
-    background: #202733;
+    border-color: var(--blue);
+    background: rgba(47, 139, 255, .15);
+    box-shadow: 0 0 14px rgba(47, 139, 255, .35);
     color: #fff;
 }
 
@@ -118,9 +131,10 @@ button {
 }
 
 .nav-link.active .nav-icon {
-    color: var(--accent);
+    color: var(--blue);
 }
 
+/* Page header */
 .main-content {
     width: 100%;
     max-width: 1500px;
@@ -136,10 +150,17 @@ button {
     margin-bottom: 23px;
 }
 
-.page-header h1 {
-    font-size: 25px;
+.page-header h1,
+.panel-heading h2 {
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    font-style: italic;
     font-weight: 700;
-    letter-spacing: -.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.page-header h1 {
+    font-size: 34px;
 }
 
 .page-header time {
@@ -155,12 +176,19 @@ button {
     display: block;
 }
 
+/* Panels */
 .panel {
     min-width: 0;
     padding: 22px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    border: 1px solid;
+    border-top-width: 4px;
+    border-image: linear-gradient(90deg, var(--blue) 50%, var(--accent) 50%) 1;
     background: var(--panel);
+}
+
+.panel,
+.primary-button {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 
 .panel-heading {
@@ -172,14 +200,26 @@ button {
 }
 
 .panel-heading h2 {
-    font-size: 17px;
-    font-weight: 650;
+    font-size: 21px;
+}
+
+.panel-heading-row {
+    margin-bottom: 13px;
 }
 
 .match-panel {
     margin-bottom: 15px;
 }
 
+.recent-panel {
+    margin-bottom: 18px;
+}
+
+.settings-panel {
+    max-width: 850px;
+}
+
+/* Form */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(130px, 1fr)) minmax(130px, .8fr);
@@ -215,7 +255,8 @@ button {
 }
 
 .form-control:focus {
-    border-color: #8793a4;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47, 139, 255, .25);
 }
 
 .form-control option {
@@ -259,62 +300,49 @@ button {
     margin-top: 16px;
 }
 
-.primary-button,
-.danger-button {
-    min-height: 39px;
-    padding: 0 15px;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 650;
-}
-
-.primary-button {
-    background: var(--accent);
-    color: #fff;
-}
-
-.primary-button:hover {
-    background: #d94832;
-}
-
-.danger-button {
-    border-color: #704047;
-    background: #382329;
-    color: #ff9da2;
-}
-
-.danger-button:hover {
-    background: #4a2930;
-}
-
 .form-feedback {
     min-height: 16px;
     color: var(--green);
     font-size: 11px;
 }
 
-.summary-line {
-    margin: 0 0 16px;
-    padding: 12px 15px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: #121720;
+/* Buttons */
+.primary-button,
+.danger-button {
+    min-height: 39px;
+    padding: 0 15px;
+    border: 1px solid transparent;
 }
 
-.summary-line p {
-    color: #e6eaf0;
+.primary-button {
+    background: linear-gradient(135deg, var(--accent), #ff6a00);
+    color: #fff;
+    font-family: "Rajdhani", sans-serif;
     font-size: 15px;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform .15s;
+}
+
+.primary-button:hover {
+    background: linear-gradient(135deg, #ff9d42, #ff7a1a);
+    transform: translateY(-2px);
+}
+
+.danger-button {
+    border-color: #704047;
+    border-radius: 5px;
+    background: #382329;
+    color: #ff9da2;
+    font-size: 12px;
     font-weight: 650;
-    letter-spacing: .15px;
 }
 
-.recent-panel {
-    margin-bottom: 18px;
-}
-
-.panel-heading-row {
-    margin-bottom: 13px;
+.danger-button:hover,
+.table-action:hover {
+    background: #4a2930;
 }
 
 .text-button {
@@ -330,6 +358,25 @@ button {
     text-decoration: underline;
 }
 
+/* Summary */
+.summary-line {
+    margin: 0 0 16px;
+    padding: 20px;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(47, 139, 255, .18), rgba(255, 138, 31, .14));
+    text-align: center;
+}
+
+.summary-line p {
+    color: #e6eaf0;
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Tables */
 .table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -344,10 +391,12 @@ table {
 thead th {
     padding: 10px 11px;
     border-bottom: 1px solid #36404d;
-    color: #aab3bf;
+    color: var(--blue);
     text-align: left;
     font-size: 10px;
     font-weight: 650;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 tbody td {
@@ -362,15 +411,17 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-    background: #191f29;
+    background: rgba(47, 139, 255, .08);
 }
 
 .result-win {
-    color: #72d9ad;
+    color: var(--green);
+    font-weight: 700;
 }
 
 .result-loss {
-    color: #ff8d94;
+    color: var(--red);
+    font-weight: 700;
 }
 
 .table-action {
@@ -382,16 +433,13 @@ tbody tr:hover {
     font-size: 10px;
 }
 
-.table-action:hover {
-    background: #4a2930;
-}
-
 .empty-state {
     padding: 25px 12px;
     color: var(--muted);
     text-align: center;
 }
 
+/* History, statistics and settings */
 .history-filters {
     display: grid;
     grid-template-columns: minmax(180px, 1.5fr) repeat(4, minmax(125px, 1fr));
@@ -409,10 +457,6 @@ tbody tr:hover {
     margin: 0 0 16px;
     color: #cbd2dc;
     font-size: 13px;
-}
-
-.settings-panel {
-    max-width: 850px;
 }
 
 .setting-row {
@@ -443,15 +487,13 @@ tbody tr:hover {
     border-top: 1px solid var(--line);
 }
 
+/* Responsive */
 @media (max-width: 1100px) {
     .main-content {
         padding: 26px 24px;
     }
 
-    .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+    .form-grid,
     .history-filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -491,7 +533,7 @@ tbody tr:hover {
         gap: 3px;
         padding: 5px 3px;
         text-align: center;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .main-content {
